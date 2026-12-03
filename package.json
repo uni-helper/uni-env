@@ -15,7 +15,7 @@
       "onFail": "warn"
     }
   },
-  "description": "在 uni-app 中优雅地判断当前环境。",
+  "description": "在 uni-app 与 uni-app x 中优雅地判断当前环境。",
   "author": "KeJun",
   "maintainers": [
     {
@@ -33,6 +33,7 @@
   "bugs": "https://github.com/uni-helper/uni-env/issues",
   "keywords": [
     "uni-app",
+    "uni-app-x",
     "env"
   ],
   "sideEffects": false,
