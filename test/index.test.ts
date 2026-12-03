@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as uniEnv from '../src'
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
 
 describe('uni-env', () => {
   it('has all exports (dummy)', () => {
@@ -45,15 +49,19 @@ describe('uni-env', () => {
         "utsModuleType",
         "utsModulePrefix",
         "utsTargetLanguage",
+        "utsD8MinApi",
+        "uniNodeEnv",
         "inputDir",
         "outputDir",
         "cliContext",
+        "projectType",
         "subpackage",
         "mpPlugin",
         "isMpPlugin",
         "compilerVersion",
         "runByHBuilderX",
         "compilerVersionType",
+        "hxPluginPaths",
         "hbuilderxPlugins",
         "renderer",
         "nvueCompiler",
@@ -76,6 +84,7 @@ describe('uni-env', () => {
         "rendererNative",
         "nvueAppStyles",
         "appChangedFiles",
+        "appXDom2BinChangedFiles",
         "appChangedPages",
         "darkMode",
         "hasDarkMode",
@@ -90,6 +99,7 @@ describe('uni-env', () => {
         "appXSingleThread",
         "appXSetup",
         "appXUVueScriptEngine",
+        "appXHarmonyScriptEngine",
         "compileTarget",
         "compileCloudDir",
         "modulesEncryptCacheDir",
@@ -112,6 +122,7 @@ describe('uni-env', () => {
         "appXTscDir",
         "appXTscCacheDir",
         "appXUvueDir",
+        "appXTargetArchs",
         "appHarmonyRunMode",
         "compileExtApiInput",
         "appNextWorkspace",
@@ -121,6 +132,9 @@ describe('uni-env', () => {
         "appProductionType",
         "appXDom2",
         "isAppXDom2",
+        "appXDom2Dynamic",
+        "isAppXDom2Dynamic",
+        "appXVaporRenderTarget",
         "cliLaunchPagePath",
         "cliLaunchPageQuery",
         "script",
@@ -144,5 +158,21 @@ describe('uni-env', () => {
         "consoleWebview",
       ]
     `)
+  })
+
+  it('reads keys from the environment', async () => {
+    vi.resetModules()
+    vi.stubEnv('UNI_PLATFORM', 'mp-weixin')
+    vi.stubEnv('UNI_MINIMIZE', 'false')
+    vi.stubEnv('HX_Version', '4.0.0')
+    vi.stubEnv('HX_VERSION', '9.9.9')
+
+    const mod = await import('../src')
+
+    expect(mod.isMpWeixin).toBe(true)
+    expect(mod.minimize).toBe('false')
+    expect(mod.isMinimize).toBe(false)
+    // uni-app sets HX_Version. HX_VERSION must stay unread.
+    expect(mod.hxVersion).toBe('4.0.0')
   })
 })
