@@ -26,7 +26,7 @@ pnpm -C playground run build:h5    # playground H5 生产构建
 pnpm -C playground run type-check  # playground 的 vue-tsc --noEmit
 ```
 
-本地环境：Node 26（见 `.node-version`）、pnpm 12.16.1（`packageManager` 字段固定）。
+本地环境：Node 26（见 `.node-version`）、pnpm 12（`packageManager` 字段固定）。
 
 测试直接跑 `src/`，不需要先 build。CI（`.github/workflows/ci.yml`）在 Node 22、24、26 与三个系统上依次执行 build、lint、test、typecheck，再构建 playground 的 h5 与 mp-weixin 产物。提交前请在本地把这几项跑绿。
 

@@ -5,7 +5,7 @@
 ## 前置条件
 
 - Node.js 26（本地开发，见 `.node-version`；CI 额外验证 22 与 24）
-- pnpm 12.16.1（`packageManager` 字段已固定版本）
+- pnpm 12（`packageManager` 字段已固定版本）
 - Git
 
 ## 仓库结构
