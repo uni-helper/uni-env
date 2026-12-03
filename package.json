@@ -2,19 +2,7 @@
   "name": "@uni-helper/uni-env",
   "type": "module",
   "version": "0.4.0",
-  "packageManager": "pnpm@12.16.1",
-  "devEngines": {
-    "runtime": {
-      "name": "node",
-      "version": "26",
-      "onFail": "warn"
-    },
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.16.1",
-      "onFail": "warn"
-    }
-  },
+  "packageManager": "pnpm@12.25.1",
   "description": "在 uni-app 与 uni-app x 中优雅地判断当前环境。",
   "author": "KeJun",
   "maintainers": [
