@@ -164,15 +164,15 @@ describe('uni-env', () => {
     vi.resetModules()
     vi.stubEnv('UNI_PLATFORM', 'mp-weixin')
     vi.stubEnv('UNI_MINIMIZE', 'false')
+    // Windows env vars are case-insensitive. Do not stub HX_VERSION next to HX_Version.
     vi.stubEnv('HX_Version', '4.0.0')
-    vi.stubEnv('HX_VERSION', '9.9.9')
 
+    // The constants evaluate at module load, so the module must load after the stub.
     const mod = await import('../src')
 
     expect(mod.isMpWeixin).toBe(true)
     expect(mod.minimize).toBe('false')
     expect(mod.isMinimize).toBe(false)
-    // uni-app sets HX_Version. HX_VERSION must stay unread.
     expect(mod.hxVersion).toBe('4.0.0')
   })
 })
